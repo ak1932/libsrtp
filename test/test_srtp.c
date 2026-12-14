@@ -335,8 +335,8 @@ void srtp_hmac_mbedtls_reinit_does_not_leak_key(void)
     TEST_CHECK(srtp_auth_init(auth, key) == srtp_err_status_ok);
     TEST_CHECK(srtp_auth_init(auth, key) == srtp_err_status_ok);
 
-    // Then only one key is held
-    TEST_CHECK(psa_volatile_key_count() == keys_before + 1);
+    // Then at most one key is held
+    TEST_CHECK(psa_volatile_key_count() <= keys_before + 1);
 
     TEST_CHECK(srtp_auth_dealloc(auth) == srtp_err_status_ok);
     TEST_CHECK(psa_volatile_key_count() == keys_before);
